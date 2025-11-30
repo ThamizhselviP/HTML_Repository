@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<style>
+  .panel { display:none; padding:10px; background:#f2f2f2; }
+  h3 { cursor:pointer; background:#ddd; padding:10px; margin:0; }
+</style>
+
+<h3>Section 1</h3>
+<div class="panel">Content for section 1</div>
+
+<h3>Section 2</h3>
+<div class="panel">Content for section 2</div>
+
+<h3>Section 3</h3>
+<div class="panel">Content for section 3</div>
+
+<br/>
+<input type="text" id="search" placeholder="Search...">
+
+<ul id="items">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Orange</li>
+  <li>Grapes</li>
+</ul>
+
+<br/>
+
+<style>
+  img { width:300px; height:200px; }
+</style>
+
+<img id="slider" src="img1.jpg">
+<br>
+<button id="prev">Previous</button>
+<button id="next">Next</button>
+<br/>
+<br/>
+<form id="form">
+  Name: <input type="text" id="name"><br><br>
+  Email: <input type="text" id="email"><br><br>
+  <button type="submit">Submit</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script>
+$("h3").click(function() {
+    $(".panel").not($(this).next()).slideUp();   // Close other panels
+    $(this).next().slideToggle();               // Toggle current
+});
+
+$("#search").on("keyup", function() {
+  var value = $(this).val().toLowerCase();
+  
+  $("#items li").filter(function() {
+    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+  });
+});
+
+var images = ["img1.jpg", "img2.jpg", "img3.jpg"];
+var i = 0;
+
+$("#next").click(function() {
+  i = (i + 1) % images.length;
+  $("#slider").fadeOut(function() {
+    $(this).attr("src", images[i]).fadeIn();
+  });
+});
+
+$("#prev").click(function() {
+  i = (i - 1 + images.length) % images.length;
+  $("#slider").fadeOut(function() {
+    $(this).attr("src", images[i]).fadeIn();
+  });
+});
+
+$("#form").submit(function(e) {
+  e.preventDefault();
+
+  let name = $("#name").val().trim();
+  let email = $("#email").val().trim();
+  let error = "";
+
+  if (name === "") {
+    error = "Name is required!";
+  } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+    error = "Enter a valid email!";
+  }
+
+  if (error) {
+    $("#error").text(error);
+  } else {
+    $("#error").text("");
+    alert("Form submitted successfully!");
+  }
+});
+
+</script>
+</body>
+</html>

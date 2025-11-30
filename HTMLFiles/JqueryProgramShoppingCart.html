@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Shopping Cart</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body { font-family: Arial; padding:20px; }
+    .product { border:1px solid #ddd; padding:15px; margin:10px 0; }
+    .cart-item { border-bottom:1px solid #ccc; padding:10px 0; }
+    .cart-item span { margin-right:20px; }
+    #cart { margin-top:20px; }
+    #total { font-weight:bold; font-size:18px; margin-top:10px; }
+    .remove { cursor:pointer; color:red; }
+  </style>
+</head>
+<body>
+
+<h2>Products</h2>
+
+<div class="product">
+  <h3>Product A</h3>
+  <p>Price: $10</p>
+  <button class="add" data-name="Product A" data-price="10">Add to Cart</button>
+</div>
+
+<div class="product">
+  <h3>Product B</h3>
+  <p>Price: $15</p>
+  <button class="add" data-name="Product B" data-price="15">Add to Cart</button>
+</div>
+
+<div class="product">
+  <h3>Product C</h3>
+  <p>Price: $20</p>
+  <button class="add" data-name="Product C" data-price="20">Add to Cart</button>
+</div>
+
+<h2>Your Cart</h2>
+<div id="cart"></div>
+<p id="total">Total: $0</p>
+
+<script>
+let cart = {}; // Store items as {name: {price: , qty: }}
+
+function renderCart() {
+  $("#cart").empty();
+  let total = 0;
+
+  $.each(cart, function(name, item) {
+    total += item.price * item.qty;
+
+    $("#cart").append(`
+      <div class="cart-item">
+        <span><b>${name}</b></span>
+        <span>Price: $${item.price}</span>
+        <span>
+          Qty: 
+          <button class="dec" data-name="${name}">-</button>
+          ${item.qty}
+          <button class="inc" data-name="${name}">+</button>
+        </span>
+        <span class="remove" data-name="${name}">Remove</span>
+      </div>
+    `);
+  });
+
+  $("#total").text("Total: $" + total);
+}
+
+// Add product
+$(".add").click(function() {
+  let name = $(this).data("name");
+  let price = parseFloat($(this).data("price"));
+
+  if (cart[name]) {
+    cart[name].qty++;
+  } else {
+    cart[name] = { price: price, qty: 1 };
+  }
+
+  renderCart();
+});
+
+// Increase quantity
+$(document).on("click", ".inc", function() {
+  let name = $(this).data("name");
+  cart[name].qty++;
+  renderCart();
+});
+
+// Decrease quantity
+$(document).on("click", ".dec", function() {
+  let name = $(this).data("name");
+  cart[name].qty--;
+
+  if (cart[name].qty <= 0) delete cart[name];
+
+  renderCart();
+});
+
+// Remove item
+$(document).on("click", ".remove", function() {
+  let name = $(this).data("name");
+  delete cart[name];
+  renderCart();
+});
+</script>
+
+</body>
+</html>

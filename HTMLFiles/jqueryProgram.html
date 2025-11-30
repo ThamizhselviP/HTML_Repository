@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<button id="hide">Hide</button>
+<button id="show">Show</button>
+<button id="toggle">Toggle</button>
+
+<p id="text">Hello! Practice jQuery by hiding or showing this text.</p>
+
+<br/>
+<button id="colorBtn">Change Color</button>
+<p id="message">This text will change color.</p>
+
+<br/>
+<button id="slide">Slide Toggle</button>
+<div id="box" style="width:200px;height:100px;background:red;margin-top:10px;"></div>
+
+<br/>
+
+<button id="fadeout">Fade Out</button>
+<button id="fadein">Fade In</button>
+
+<img id="img" src="https://via.placeholder.com/150" />
+
+<br/>
+<br/>
+<input type="text" id="name" placeholder="Enter name">
+<button id="btn">Submit</button>
+
+<p id="output"></p>
+
+<br/>
+<br/>
+<style>
+  .highlight { color: red; font-weight: bold; }
+</style>
+
+<p id="para">Click buttons to change my style.</p>
+<button id="add">Add Class</button>
+<button id="remove">Remove Class</button>
+
+<br/>
+<ul id="list">
+  <li>List Item 1</li>
+</ul>
+
+<button id="additem">Add Item</button>
+
+<br/>
+<br/>
+<style>
+  .panel { display:none; padding:10px; background:#f2f2f2; }
+  h3 { cursor:pointer; background:#ddd; padding:10px; margin:0; }
+</style>
+
+<h3>Section 1</h3>
+<div class="panel">Content for section 1</div>
+
+<h3>Section 2</h3>
+<div class="panel">Content for section 2</div>
+
+<h3>Section 3</h3>
+<div class="panel">Content for section 3</div>
+
+<script>
+
+  $("#hide").click(function () {
+    $("#text").hide();
+  });
+
+  $("#show").click(function () {
+    $("#text").show();
+  });
+
+  $("#toggle").click(function () {
+    $("#text").toggle();
+  });
+
+  $("#colorBtn").click(function() {
+    $("#message").css("color", "blue");
+  });
+
+  $("#slide").click(function () {
+    $("#box").slideToggle("fast");
+  });
+
+$("#fadeout").click(function() {
+    $("#img").fadeOut();
+  });
+
+  $("#fadein").click(function() {
+    $("#img").fadeIn();
+  });
+
+$("#btn").click(function() {
+    let value = $("#name").val();
+    $("#output").text("You typed: " + value);
+  });
+
+ $("#add").click(function() {
+    $("#para").addClass("highlight");
+  });
+
+  $("#remove").click(function() {
+    $("#para").removeClass("highlight");
+  });
+
+$("#additem").click(function() {
+    $("#list").append("<li>List Item 2</li>");
+  });
+
+$("h3").click(function() {
+    $(".panel").not($(this).next()).slideUp();   // Close other panels
+    $(this).next().slideToggle();               // Toggle current
+});
+</script>
+</body>
+</html>
